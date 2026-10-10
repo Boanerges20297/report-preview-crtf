@@ -60,6 +60,20 @@ def test_same_cutoff_and_seed_yield_same_candidate():
     assert a["adjusted_gain"]==b["adjusted_gain"]
 
 
+def test_adaptive_geometry_does_not_depend_on_historical_ais_labels():
+    # AIS boundaries/numbering change over time. Geographic training must not.
+    _, _, events=setup()
+    original=events.copy()
+    original["ais"]=["AIS ANTIGA 1"]*len(events)
+    revised=events.copy()
+    revised["ais"]=["AIS 2026 "+str(i%8) for i in range(len(events))]
+    first=adapt(original)
+    second=adapt(revised)
+    np.testing.assert_array_equal(first["geometry_proposal"],second["geometry_proposal"])
+    assert first["adjusted_gain"]==second["adjusted_gain"]
+    assert first["events_visible"]==second["events_visible"]
+
+
 def test_changes_in_future_must_not_affect_proposal():
     old,outline,d=setup()
     baseline=adapt(d)

@@ -100,6 +100,8 @@ A página operacional `/crtf.html` está isolada no worktree
 pré-visualização local e só envia com token, destino autorizado e
 `--enviar`. Consulte `docs/SAIDA_OPERACIONAL_CRTF.md`.
 
+**AIS históricas:** o modelo territorial GA/ARTE não depende das divisões administrativas de AIS. A AIS original é metadado operacional; a malha aprendida é matemática e versionada. Consulte `docs/CONTRATO_TERRITORIAL_SEM_AIS.md`.
+
 ## Pesquisa: geometrias adaptativas
 
 O CRTF agora inclui um protótipo **genético evolutivo** separado do

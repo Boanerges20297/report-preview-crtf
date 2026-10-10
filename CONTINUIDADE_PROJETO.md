@@ -20,6 +20,24 @@ entre versões, rastreabilidade, controle de falsas sinalizações,
 abstenção quando faltar evidência e nenhuma causalidade artificial
 sobre crime/facções.
 
+## AIS: decisão revisada de modelagem (10/10/2026)
+
+**Não harmonizar AIS antigas como pré-requisito para a geometria genética.**
+O GA/ARTE aprende unidades matemáticas próprias com latitude, longitude,
+tempo, elegibilidade do CVLI/CVP, geometria versionada e cutoff.
+A AIS administrativa pode ter mudado de divisão/numeração e não entra
+como variável de treinamento, fitness ou limite das regiões genéticas.
+
+O número AIS original fica preservado apenas para referência operacional.
+**Territórios CRTF não são novas AIS oficiais.**
+Se algum painel exigir tendência por AIS, usar uma malha oficial
+explicitamente datada ou não comparar períodos. A independência da AIS
+não elimina a necessidade de validar proveniência, duplicações e cobertura
+histórica de CVLI/CVP.
+
+Contrato completo: docs/CONTRATO_TERRITORIAL_SEM_AIS.md.
+Teste: tests/test_crtf_adaptive_ga.py (AIS distintas, mesma geometria).
+
 ## Onde está cada coisa, no STI01
 
 Projeto ativo:
