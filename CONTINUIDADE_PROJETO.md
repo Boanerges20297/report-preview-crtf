@@ -1,6 +1,8 @@
 # CHECKPOINT PERMANENTE — REPORT PREVIEW / CRTF / SUPERTese
 
-**ÚLTIMO CHECKPOINT CIENTÍFICO: `docs/R4_OVERLAP_AREA_SUPORTE_20261010.md` (R4 em 120 bairros comuns e 100 controles locais, 10/10/2026). LEIA ESTE PRIMEIRO.**
+**ÚLTIMO CHECKPOINT CIENTÍFICO: `docs/R5_CONTROLES_INDEPENDENTES_TRANSICOES_20261010.md` (R5 com 30 controles espaciais independentes e transições P75, 10/10/2026). LEIA ESTE PRIMEIRO.**
+
+**R5 VERIFICADO:** 5 seeds SA-35, 500 iterações, 30 controles KMeans independentes de fitness temporal; alvo externo 120 bairros comuns; treino de classificação até 2024, avaliação 2025, 2026B1 apenas sensibilidade. Brier 2025: histórico direto 0,127766; ARTE 0,128112; controles 0,126362. ARTE superou apenas 2/30 controles, NÃO comprovando antecipação. 2026B1 ARTE 0,134992 vs controles 0,134403; 16/30 vitórias individuais. Controles independentes **AINDA NÃO PAREADOS** por área/suporte, e 2022 continua candidato sem JSON individual. Próximo R5.1: pareamento de nulos independentes e ablação explícita de deltas temporais. Código scripts/r5_independent_transitions.py, sumário scripts/r5_resumir.py, testes em tests/test_r5_independent_transitions.py; 92 testes aprovados. Git remoto, MySQL, Screenshot e publicação BLOQUEADOS.
 
 **Atualizado: 2026-10-10 (Fortaleza). Leia este arquivo PRIMEIRO ao continuar em outro chat.**
 
