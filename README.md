@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**Direção do produto (10/10/2026): observatório natural de tensão territorial.**
+O mapa operacional deve informar estados e mudanças observadas usando dados auditados,
+enquanto o GA aprende geometrias sensíveis a concentração espaço-temporal e um
+ranker aprende a priorizar futuras transições. Não confundir rank com risco
+calibrado nem publicar hipótese experimental como previsão. Consulte
+`docs/R6_GEOMETRIA_TENSAO_RANKING_20261010.md`. O piloto do novo fitness
+GA está em `scripts/r6_genetic_tension_pilot.py`; ainda NÃO treinamos nem
+validamos o LightGBM contra alvo futuro independente. O observatório
+atual também precisa de geometria operacional sincronizada e fonte
+validada antes de poder ser considerado pronto para uso.
+
 Produto experimental de análise territorial baseado na dissertação Crime Regime Transition Framework (CRTF).
 Esta versão NÃO transporta todos os modelos, exportações e menus do Report Preview antigo.
 
