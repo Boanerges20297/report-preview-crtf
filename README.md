@@ -2,7 +2,9 @@
 
 **Repositório próprio:** https://github.com/Boanerges20297/report-preview-crtf (branch main). Dados raw, inteligência e credenciais permanecem somente locais no STI01, ignorados pelo Git.
 
-**R4 exploratório mais recente (2022 candidato, controles temporais/geométricos e robustez 2026B1):** `docs/R4_CANDIDATO_2022_NULOS_20261010.md`. Os resultados canônicos continuam bloqueados; estudo apenas local.
+**R4 mais recente: comparação nos mesmos bairros oficiais + 100 geometrias locais pareadas por área/suporte:** `docs/R4_OVERLAP_AREA_SUPORTE_20261010.md`. Persistência promissora, mas não provada contra nulo geométrico independente.
+
+**R4 exploratório anterior (2022 candidato, controles temporais/geométricos e robustez 2026B1):** `docs/R4_CANDIDATO_2022_NULOS_20261010.md`. Os resultados canônicos continuam bloqueados; estudo apenas local.
 
 **Checkpoint entre conversas:** leia `CONTINUIDADE_PROJETO.md` antes de
 qualquer nova alteração. O protocolo e o resultado multiquadrimestral

@@ -1,5 +1,7 @@
 # CHECKPOINT PERMANENTE — REPORT PREVIEW / CRTF / SUPERTese
 
+**ÚLTIMO CHECKPOINT CIENTÍFICO: `docs/R4_OVERLAP_AREA_SUPORTE_20261010.md` (R4 em 120 bairros comuns e 100 controles locais, 10/10/2026). LEIA ESTE PRIMEIRO.**
+
 **Atualizado: 2026-10-10 (Fortaleza). Leia este arquivo PRIMEIRO ao continuar em outro chat.**
 
 **Repositório canônico:** https://github.com/Boanerges20297/report-preview-crtf
@@ -291,3 +293,18 @@ Estudo de sensibilidade isolado:
 **Próxima ação experimental correta:** construir NULOS GEOMÉTRICOS pareados em ÁREA, SUPORTE e distribuição histórica, e avaliar TRANSIÇÃO/INÉRCIA via crosswalk ARTE35×121 bairros e janelas homólogas, separando persistência de hotspots de sinal temporal real. Não retunar no próprio 2025/2026.
 
 Git local STI01 apenas; NÃO enviar ao GitHub remoto, nem executar CI, deploy, banco, screenshot ou Telegram sem pedido explícito.
+
+
+## ÚLTIMO CHECKPOINT — R4 com 120 bairros comuns e área/suporte controlados (10/10/2026)
+
+**LEIA PRIMEIRO: `docs/R4_OVERLAP_AREA_SUPORTE_20261010.md`.** Este experimento já foi EXECUTADO com 5 sementes SA-500 e 100 controles locais, sobre candidato 2022 segregado (847 pontos IBGE Fortaleza) + 2023/24 verificados; 2025 e 2026B1 foram somente avaliação.
+
+- Projeção por INTERSEÇÃO REAL (EPSG:31984) de 35 territórios para o mesmo conjunto de **120 bairros oficiais elegíveis** (1 bairro com cobertura <98% excluído igualmente).
+- Inércia 2025 projetada em 120 bairros: **ARTE-SA 0,466948 versus KMeans 0,323710**, SA vence **4/5** sementes. Semente 7 contradiz vantagem.
+- Inércia 2026B1 projetada: **ARTE-SA 0,334687 versus KMeans 0,130120**, SA vence 5/5. É só um quadrimestre, não previsão futura.
+- Base direta de bairros, mesmo conjunto 120: **0,397373 em 2025 e 0,364583 em 2026B1**. Não demonstramos vantagem universal do ARTE contra essa referência externa.
+- **100 controles geométricos locais** (20 por seed) aceitos com TV de área por ID <=0,03, TV de suporte no treino <=0,04 e churn histórico >=0,004. Máximos reais 0,025138 (área) e 0,031431 (suporte). Exclusivamente dados 2022–24 usados para selecionar.
+- **ACHADO NEGATIVO PRINCIPAL:** SA venceu mediana das geometrias vizinhas em **apenas 2/5 seeds**. Controles locais INICIAM da malha SA e herdam seu fitness temporal: são TESTE DE SENSIBILIDADE, NÃO nulo geométrico independente. A hipótese de memória genuína do R4 ainda não passou num teste independente.
+- Scripts: `scripts/r4_area_suporte_bairros.py`; testes: `tests/test_r4_area_suporte_bairros.py`; diagnóstico privado Git-ignorado: `data/runtime/research/r4_area_suporte_bairros.json`. Não contam como risk_score, previsão CVLI nem confirmação da dissertação.
+- **PRÓXIMA EXPERIÊNCIA:** nulos matemáticos INDEPENDENTES da geometria otimizada e da inércia histórica, com pareamento de área/suporte e interpretação por transições CRTF (heating/cooling), sempre na mesma malha e cutoff, além de baselines CVLI.
+- Os checkpoints mais antigos permanecem registrados, mas esta conclusão deve prevalecer. Nenhum push remoto, MySQL, deploy, screenshot, Telegram ou ativação de geometria.
