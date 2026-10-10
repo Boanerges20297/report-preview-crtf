@@ -38,6 +38,42 @@ histórica de CVLI/CVP.
 Contrato completo: docs/CONTRATO_TERRITORIAL_SEM_AIS.md.
 Teste: tests/test_crtf_adaptive_ga.py (AIS distintas, mesma geometria).
 
+## NOVO CHECKPOINT — conciliação pública CVLI/CVP e bairros
+
+**Leia docs/AUDITORIA_SSPDS_E_GEOMETRIA_20261010.md** para as
+métricas completas e scripts reexecutáveis. As planilhas oficiais
+2009–2025 da SSPDS foram salvas em data/raw/sspds_publicacoes/
+(ignoradas pelo Git). CVLI público é por VÍTIMA; CVP é por
+OCORRÊNCIA. Não presumir unidade idêntica ao dado MySQL.
+
+CVLI Ceará 2022: 2.970 vítimas oficiais e 2.970 IDs técnicos
+no MySQL; correspondência EXATA nos 923 agrupamentos
+município×mês. Export candidato sem nomes em
+data/raw/cvli_2022_mysql_candidato_nao_comprovado.csv; 307 sem
+AIS, 3 eventos da capital sem bairro. Reexecução idempotente.
+Proveniência individual NÃO comprovada por JSON: camada deve
+permanecer separada e NÃO alimentar automaticamente modelo
+científico. Carregadores ARTE rejeitam a marca
+MYSQL_AGGREGADO_923_923_SEM_JSON.
+
+CSV legado CVLI da capital em 2022 tem 810, mas fonte
+oficial e MySQL têm 850. 2023–25 MySQL apresenta mais
+registros que os totais oficiais apesar dos JSONs com volumes
+conciliados; NÃO apagar duplicações por inferência.
+
+Novo módulo src/crtf/arte/bairro_crosswalk.py: cruza
+35 territórios matemáticos com 121 bairros por interseção
+EPSG:31984, SEM qualquer AIS na otimização. Diagnóstico
+conta 1.571 CVLIs 2023–24 na malha, com 0 perdas; um
+bairro apresenta cobertura mínima 97,6958% em vez de
+simular cobertura integral. Nunca interpretar rank de área
+como probabilidade de crime.
+
+**Próximo passo:** resolver unidade dos dados 2022 e CVP,
+reconciliar 2026, então discutir benchmark adaptativo com
+proveniência e R4 de memória territorial. Screenshot, Telegram
+e pipeline operacional continuam BLOQUEADOS.
+
 ## Onde está cada coisa, no STI01
 
 Projeto ativo:

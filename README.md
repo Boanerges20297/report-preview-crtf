@@ -102,6 +102,13 @@ pré-visualização local e só envia com token, destino autorizado e
 
 **AIS históricas:** o modelo territorial GA/ARTE não depende das divisões administrativas de AIS. A AIS original é metadado operacional; a malha aprendida é matemática e versionada. Consulte `docs/CONTRATO_TERRITORIAL_SEM_AIS.md`.
 
+**Dados históricos SSPDS:** auditoria pública CVLI/CVP 2009–2025,
+conciliação MySQL por município/mês em 2022 e crosswalk territorial
+ARTE35×121 bairros documentados em
+`docs/AUDITORIA_SSPDS_E_GEOMETRIA_20261010.md`. Os registros de 2022
+sem JSON de origem permanecem apenas candidatos, não alimentam
+automaticamente os modelos canônicos.
+
 ## Pesquisa: geometrias adaptativas
 
 O CRTF agora inclui um protótipo **genético evolutivo** separado do

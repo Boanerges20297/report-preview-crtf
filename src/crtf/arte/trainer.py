@@ -25,6 +25,7 @@ from shapely.geometry import MultiPoint, Point, shape
 from ..state_engine import StateEngine
 from .config import ARTEConfig
 from .geometry import ARTEGeometry
+from .source_admission import assert_eligible_geo_source
 
 
 COLUMN_ALIASES = {
@@ -133,6 +134,7 @@ class ARTETrainer:
     ) -> pd.DataFrame:
         """Load and normalize event points from the Report Preview CSV."""
         frame = pd.read_csv(path, low_memory=False)
+        assert_eligible_geo_source(frame)
         city_col = _find_column(frame.columns, COLUMN_ALIASES["city"], "city")
         type_col = _find_column(frame.columns, COLUMN_ALIASES["crime_type"], "crime_type")
         date_col = _find_column(frame.columns, COLUMN_ALIASES["date"], "date")

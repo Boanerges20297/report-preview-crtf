@@ -18,6 +18,7 @@ from shapely.geometry import Point, shape
 
 from ..boundary import filter_events_to_boundary, load_fortaleza_boundary
 from .geometry import ARTEGeometry
+from .source_admission import assert_eligible_geo_source
 from .trainer import (
     ARTEFitResult,
     ARTEObjective,
@@ -64,6 +65,7 @@ class ARTEOperationalTrainer(ARTETrainer):
         crime_type: str = "CVLI",
     ) -> pd.DataFrame:
         frame = pd.read_csv(path, low_memory=False)
+        assert_eligible_geo_source(frame)
         city_col = _find_column(frame.columns, COLUMN_ALIASES["city"], "city")
         type_col = _find_column(frame.columns, COLUMN_ALIASES["crime_type"], "crime_type")
         date_col = _find_column(frame.columns, COLUMN_ALIASES["date"], "date")
