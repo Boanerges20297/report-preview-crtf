@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.6: detector GLOBAL de composição espacial com 3 escalas e 3 agregações:**
+veja docs/R66_DETECTOR_GLOBAL_COMPOSICAO_20261010.md.
+Detecta primeiro diferença na distribuição dos CVLIs de Fortaleza,
+antes de procurar contribuições regionais; usa GLR multinomial
+normalizado por graus de liberdade, malhas aninhadas de 2023,
+e controle simulado de múltiplas resoluções/olhares repetidos.
+Em macro mudança sintética sob dispersão phi75 acertou 8/40 vs
+0/40 do local, porém 4/40 falsos alertas em surto municipal geral.
+Apenas um candidato GLOBAL marginal na retrospectiva real,
+sem confirmação independente de regime; NÃO USAR OPERACIONALMENTE.
+
 **R6.5: detecção multiescala com ablação de sobredispersão EXECUTADA:**
 veja docs/R65_MULTIESCALA_SOBREDISPERSAO_20261010.md.
 Quatro escalas 14/28/56/84d, suavização parcial pelas proporções
