@@ -1,0 +1,70 @@
+{
+  "protocol": {
+    "schema": "crtf-r54-blind-protocol-v1",
+    "state": "PRE_REGISTERED_NOT_READY",
+    "target": {
+      "municipality": "FORTALEZA",
+      "crime": "CVLI",
+      "unit": "OFFICIAL_INDIVIDUAL_CVLI_VICTIM",
+      "year": 2027,
+      "quadrimester": 1,
+      "start_inclusive": "2027-01-01",
+      "end_inclusive": "2027-04-30",
+      "not_before_evaluation": "2027-05-01"
+    },
+    "train": {
+      "period_end_inclusive": "2026-12-31",
+      "2022_policy": "REJECT unless individual SSPDS JSON provenance independently proven",
+      "alternative_start": "2023-01-01",
+      "source_admission": "confirmed individual official SSPDS provenance, reconciled unit and complete 2026 development periods",
+      "no_target_events_in_training": true
+    },
+    "comparators": [
+      "direct official bairro recent 90d and two homologous historical periods",
+      "fixed independent spatial KMeans35",
+      "ARTE-SA35 development-only",
+      "adaptive GA35 sequential cutoffs, frozen within each forecast"
+    ],
+    "geometry": {
+      "K": 35,
+      "seeds": [
+        7,
+        19,
+        42,
+        73,
+        101
+      ],
+      "municipal_projection": "EPSG:31984",
+      "comparable_bairros_min_coverage": 0.98,
+      "area_distribution_L1_limit": 0.08,
+      "support_distribution_L1_limit": 0.16,
+      "minimum_independent_spatial_controls_per_seed": 2,
+      "geometries_versioned_by_cutoff": true,
+      "no_admin_AIS_as_training_boundaries": true,
+      "topology_overlap_research_only_not_posthoc_selection": true
+    },
+    "evaluation": {
+      "primary": "Brier of next-quadrimester relative P75 criticality on same covered official bairros",
+      "secondary": [
+        "heating conditional average precision",
+        "cooling conditional average precision",
+        "AUC next critical P75",
+        "Capture@20pct of actual future CVLI victims, not ranks",
+        "calibration audit and abstention rates"
+      ],
+      "future_period_selection_fixed_before_observation": true,
+      "all_seeds_included_without_posthoc_favorite_selection": true,
+      "report_seed_stratified_abstentions": true,
+      "do_not_equate_P75_to_event_probability": true,
+      "no_p_value_from_seed_or_quadrimester_pseudoreplication": true
+    },
+    "safety": {
+      "no_operational_publication": true,
+      "no_mysql_writes": true,
+      "no_screenshot_contract_changes": true,
+      "future_event_rows_never_exported_to_git": true,
+      "future_model_not_retrained_on_target_year": true
+    }
+  },
+  "protocol_sha256": "0fd394e8fb6fb501764de375dee91e94b52eb1e16340abf0edf27c36993a358d"
+}
