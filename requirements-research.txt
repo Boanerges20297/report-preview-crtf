@@ -1,0 +1,2 @@
+# Somente experimentos R6.1 (nao instalar em producao)
+lightgbm==4.6.0

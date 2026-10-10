@@ -11,14 +11,25 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.1: quatro braços já EXECUTADOS no STI01, SEM publicar:** veja
+`docs/R61_QUATRO_BRACOS_RANKING_20261010.md`. O LightGBM LambdaRank foi
+testado contra regra simples em bairros fixos e GA temporal (quatro
+combinações), 2024 treino, 2025 retrospectivo, 2026B1 sensibilidade.
+Alvos externos sempre nos 121 bairros oficiais, meses civis completos.
+O ranker mostrou melhor AP de **aumento** que regras simples, enquanto
+o histórico de volume obteve maior Capture@20% de CVLI. O ganho
+adicional do GA sobre o ranker fixo em 2025 foi pequeno; não promover.
+Reexecutar em ambiente isolado com `requirements-research.txt`
+além das dependências normais; não serve ao frontend operacional.
+
 **Direção do produto (10/10/2026): observatório natural de tensão territorial.**
 O mapa operacional deve informar estados e mudanças observadas usando dados auditados,
 enquanto o GA aprende geometrias sensíveis a concentração espaço-temporal e um
 ranker aprende a priorizar futuras transições. Não confundir rank com risco
 calibrado nem publicar hipótese experimental como previsão. Consulte
 `docs/R6_GEOMETRIA_TENSAO_RANKING_20261010.md`. O piloto do novo fitness
-GA está em `scripts/r6_genetic_tension_pilot.py`; ainda NÃO treinamos nem
-validamos o LightGBM contra alvo futuro independente. O observatório
+GA está em `scripts/r6_genetic_tension_pilot.py`. O LightGBM já foi
+avaliado retrospectivamente em 2025/2026, mas NÃO em holdout cego. O observatório
 atual também precisa de geometria operacional sincronizada e fonte
 validada antes de poder ser considerado pronto para uso.
 
