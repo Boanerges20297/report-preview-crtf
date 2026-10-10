@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.9: CVP oficial local/vizinho testado contra CVLI futuro:**
+veja docs/R69_CVP_LOCAL_VIZINHO_CVLI_20261010.md.
+Planilha oficial CVP com 832770 ocorrências, totais Fortaleza
+2023=29121/2024=25085/2025=19033; 121 bairros cruzados,
+10 áreas históricas compatibilizadas e 18 pares vizinhos reais.
+Teste futuro mensal: CVP vizinho melhora muito o desvio 2024
+mas PIORA contra CVLI somente em 2025; AP para aumentos de
+CVLI piora nos dois anos. 28/48 placebos de vizinhança ganham
+em 2025. Sem sinal robusto de antecipação de regime. Não é
+causalidade, risco operacional ou validação blindada.
+
 **R6.8: previsão composicional dinâmica online, realmente testada:**
 veja docs/R68_LOGISTIC_NORMAL_PREQUENTIAL_20261010.md.
 Implementado filtro logístico-normal de partículas com emissão DM,
