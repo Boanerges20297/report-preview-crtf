@@ -11,6 +11,16 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.8: previsão composicional dinâmica online, realmente testada:**
+veja docs/R68_LOGISTIC_NORMAL_PREQUENTIAL_20261010.md.
+Implementado filtro logístico-normal de partículas com emissão DM,
+comparado a estático e média adaptativa sobre 48 quinzenas /1266
+CVLI avaliados: log-score médio -0,60167 estático, -0,58485
+adaptativo, -0,58493 dinâmico. O modelo complexo não superou
+a média adaptativa com consistência ou intervalo de incerteza;
+detector de rupturas sintéticas 0/36 sob limiar calibrado para
+persistência forte. Não publicar como risco ou detecção de regime.
+
 **R6.7: autocorrelação temporal e stress de persistência global EXECUTADOS:**
 veja docs/R67_AUTOCORRELACAO_PERSISTENCIA_CONTROLES_20261010.md.
 R6.6 encontrou um candidato real marginal, mas o R6.7 mostrou
