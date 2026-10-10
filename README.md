@@ -11,6 +11,20 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.15: foco Belém Pred2Town — prever homicídio futuro por crimes anteriores:**
+veja docs/R615_BELEM_TRANSFERENCIA_METODOLOGICA_20261010.md.
+Pred2Town 2004 linhas, 34 crimes + mês + classe futura, RF 76%
+com divisão ALEATÓRIA 70/30, não coorte temporal inédita.
+CSV público possui apenas mês 1..12, sem ano/bairro:
+backtest cronológico impossível sem metadados adicionais.
+Fortaleza espelho 60339 registros 2023–25 e 55 tipos,
+mas 2023/24/25 coberturas desiguais; CVLI espelho 4536
+vs fonte SSPDS confirmada 2315, NÃO substituir rótulos.
+Nova hipótese ÚNICA: B0 CVLI anterior vs B1 mesmo RF +
+outras naturezas SE cobertura bairro×mês for comprovada,
+com próximo mês CVLI como alvo e split cronológico.
+GA hex vs Voronoi SUSPENSOS, nenhum treino, holdout2027 lacrado.
+
 **R6.14: GA na COLMEIA HEXAGONAL REGULAR ORIGINAL vs GAP histórico:**
 veja docs/R614_GA_COLMEIA_GAP_HISTORICO_20261010.md.
 Colmeia g=(dx,dy,theta,R) no legado crime-predict_mosaico;
