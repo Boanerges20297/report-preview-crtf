@@ -11,6 +11,19 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.13: revisão internacional e pivot METODOLÓGICO (sem novo treino):**
+veja docs/R613_REVISAO_GLOBAL_E_RUMO_CRTF_20261010.md.
+Chicago Rotaru et al. 2022: AUC-ROC~0,90 (NÃO 90% homicídios).
+Belém Ribeiro et al. 2020: RF 76% em presença/ausência homicídio
+no mês seguinte a outros crimes. Mohler et al. 2015: Hawkes/ETAS
+avaliado prospectivamente. NOVA DIREÇÃO: prever P(>=1 CVLI)
+na próxima janela de 14 dias, K35 matemático com GA adaptável e
+crosswalk de avaliação; CVP só se origem espacial real for possível.
+Um challenger Hawkes regularizado versus CVLI-only baseline.
+Métricas PR-AUC, Brier/logloss, calibração e captura área fixa.
+Um teste, uma regra de parada; 2024/25 e 2026 parcial já vistos,
+2027B1 cego LACRADO. Nenhum modelo operacional novo.
+
 **R6.12: arquivo contemporâneo AIS SSPDS 2023 encontrado e auditado:**
 veja docs/R612_AIS_ARQUIVO_2023_COBERTURA_20261010.md.
 Comparação NOMINAL: 117 bairros listados em 2023, 120 em 2026,
