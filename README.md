@@ -11,6 +11,15 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.4: detector SEQUENCIAL bayesiano testado, sem validação operacional:**
+veja docs/R64_BOCPD_POISSON_BETABINOMIAL_REGIMES_20261010.md.
+Poisson-Gamma e Beta-Binomial em janelas quinzenais, calibração
+apenas em simulações nulas a partir de 2023, comparação com R6.2.
+Detectaram somente 2/24 das rupturas sintéticas grandes de subida,
+0/24 das descidas, com falsos alertas sob surto municipal. Em dados
+reais só há candidatos históricos, sem verdade externa. Modelo
+proibido para alertas de operação, sem score de risco validado.
+
 **R6.3: modelos de ranking pesquisados e benchmarkados:**
 veja docs/R63_PESQUISA_RANKERS_PROFUNDOS_REGIME_20261010.md.
 Executados LightGBM XE-NDCG, XGBoost LambdaMART, CatBoost YetiRank,
