@@ -173,7 +173,7 @@ def optimize_marginals(start_centers, base_geo, base_sig, dev, trainer, boundary
             np.asarray(base_geo.centroids),np.asarray(geom.centroids))}
 
 
-def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,moves=32):
+def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,moves=32,return_geometries=False):
     dev=historical_only(dev)  # fail closed if a caller includes evaluation records
     cfg=ARTEConfig(k=35,seed=int(seed),kmeans_n_init=10,
                    development_start_year=2022,development_end_year=2024,
@@ -184,6 +184,8 @@ def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,move
                    study_boundary_geojson=boundary).geometry
     ref=area_support_signature(sa,dev,trainer)
     candidate_ledger=[]
+    raw_eligible_geometries=[]
+    conditioned_eligible_geometries=[]
     starters=[]
     rejected=0
     for grid in GRIDS_KM:
@@ -207,6 +209,8 @@ def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,move
             rejected+=1
             continue
         gaps=spatial_signature_gap(ref,sig)
+        if return_geometries and permitted(gaps):
+            raw_eligible_geometries.append((label,geo))
         candidate_ledger.append({
             "family":label,"gap_area":round(gaps[0],6),
             "gap_support":round(gaps[1],6),
@@ -222,6 +226,8 @@ def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,move
     for i,entry in enumerate(ordered[:top_starts]):
         fit=optimize_marginals(entry["_start_centers"],sa,ref,dev,trainer,
                               boundary,seed=int(seed)*100+i,moves=moves)
+        if return_geometries and fit["accepted"]:
+            conditioned_eligible_geometries.append((entry["family"],fit["geometry"]))
         optimized.append({
             "from_family":entry["family"],
             "area_l1":round(fit["gaps"][0],6),
@@ -241,7 +247,7 @@ def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,move
           f"min raw gaps(area={min_area}, support={min_support}); "
           f"best joint="+(f"{best['gap_area']:.4f}/{best['gap_support']:.4f}" if best else "none"),
           flush=True)
-    return {
+    output={
         "seed":int(seed),
         "raw_attempted":len(starters),"raw_valid":len(raw),
         "raw_invalid":rejected,
@@ -255,6 +261,12 @@ def audit_seed(dev,boundary, *, seed,iterations,raw_variants=2,top_starts=4,move
         "min_raw_support_l1":min_support,
         "raw_controls":raw,
         "conditioned_controls":optimized}
+    if return_geometries:
+        # In-memory only; caller MUST remove geometry objects before JSON output.
+        output["_arte_geometry"]=sa
+        output["_raw_eligible_geometries"]=raw_eligible_geometries
+        output["_conditioned_eligible_geometries"]=conditioned_eligible_geometries
+    return output
 
 
 def execute(*,seeds=SEEDS,iterations=500,variants=2,top=4,moves=32,save=False):
