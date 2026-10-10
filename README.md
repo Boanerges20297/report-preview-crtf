@@ -11,6 +11,19 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.10: CVP oficial diário 14/30/60d vs CVLI futuro:**
+veja docs/R610_CVP_14_30_60_ANTECEDENCIA_CVLI_20261010.md.
+CVP data×AIS 2023–25 conciliado 11.739 combinações dia×AIS,
+121 bairros oficiais mapeados em 10 áreas, 18 pares vizinhos reais.
+Experimento primário CVP 30d→CVLI 30d, split ano temporal:
+2024 deviance CVLI 2.776 vs CVP-vizinho 4.292 (PIOR);
+2025 CVLI 2.064, CVP-local 1.955, CVP-vizinho 1.957.
+AP de crescimento CVLI piora com CVP em ambos anos.
+O ganho da vizinhança sobre CVP-local inclui zero nos
+intervalos exploratórios; placebo temporal inconsistente.
+9 combinações de janelas NÃO sustentam antecipação robusta,
+nem são verdade-terreno independente de ruptura. NÃO OPERACIONAL.
+
 **R6.9: CVP oficial local/vizinho testado contra CVLI futuro:**
 veja docs/R69_CVP_LOCAL_VIZINHO_CVLI_20261010.md.
 Planilha oficial CVP com 832770 ocorrências, totais Fortaleza
