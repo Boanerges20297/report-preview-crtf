@@ -11,6 +11,13 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.2: primeiro detector de tendência e candidatos observados a ruptura:**
+veja docs/R62_TENDENCIA_RUPTURA_OBSERVADAS_20261010.md. Experimento
+retrospectivo com geometria fixa KMeans35 (2023), 29 cutoffs e
+correção de múltiplas regiões por cutoff. Nove flags de ruptura,
+apenas um episódio persistiu em três meses; NÃO são regimes
+confirmados, nem previsão. A interface NÃO está conectada ao detector.
+
 **R6.1: quatro braços já EXECUTADOS no STI01, SEM publicar:** veja
 `docs/R61_QUATRO_BRACOS_RANKING_20261010.md`. O LightGBM LambdaRank foi
 testado contra regra simples em bairros fixos e GA temporal (quatro
