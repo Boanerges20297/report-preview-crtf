@@ -11,6 +11,18 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.5: detecção multiescala com ablação de sobredispersão EXECUTADA:**
+veja docs/R65_MULTIESCALA_SOBREDISPERSAO_20261010.md.
+Quatro escalas 14/28/56/84d, suavização parcial pelas proporções
+oficiais 2023, teste de alarmes sequenciais sob IID e sobrevariação.
+Limites de alarme otimistas produziram centenas de falsos episódios
+nos nulos sobredispersos; limites calibrados também para
+sobredispersão não detectaram aumentos sintéticos de 3x nem quedas
+0,3x com sensibilidade suficiente. Concentração de trabalho
+phi75 inferida só com 2023 tampouco corrigiu a baixa sensibilidade.
+Próximo R6.6: primeiro detectar mudanças na DISTRIBUIÇÃO espacial
+global, depois localizar regiões, sem afirmar regime validado.
+
 **R6.4: detector SEQUENCIAL bayesiano testado, sem validação operacional:**
 veja docs/R64_BOCPD_POISSON_BETABINOMIAL_REGIMES_20261010.md.
 Poisson-Gamma e Beta-Binomial em janelas quinzenais, calibração
