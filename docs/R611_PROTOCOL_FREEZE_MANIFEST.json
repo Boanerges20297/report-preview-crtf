@@ -1,0 +1,48 @@
+{
+  "protocol": {
+    "protocol_id": "R611_PROSPECTIVE_V0",
+    "type": "PREPARATORY_PROTOCOL_NOT_PREREGISTERED_EXTERNALLY",
+    "target": "independently adjudicated sustained CVLI-regime transitions",
+    "geographic_unit": "official versioned bairros 121 or dated geometry crosswalk",
+    "requires_external_spatial_truth_not_model_cvli_proxy": true,
+    "forecast_horizon_days": [
+      14,
+      30,
+      60
+    ],
+    "prediction_made_as_of_start_of_future_window": true,
+    "primary_ranking_metric": "PR-AUC of independently annotated future onsets if positives exist",
+    "co_primary_quality_metrics": [
+      "recall_within_window",
+      "false_alerts_per_territory_year",
+      "lead_days_with_confidence_interval",
+      "abstention_coverage"
+    ],
+    "secondary_count_forecast_metric": "Poisson_deviance_compared_on_same_cutoffs",
+    "baseline": "historical-CVLI-only temporal baseline, no CVP",
+    "comparators": [
+      "CVP city",
+      "CVP own-area",
+      "CVP neighbors"
+    ],
+    "predeclared_primary_exposure_window_days": 30,
+    "no_posthoc_selection_from_2024_2025": true,
+    "needs_external_authoritative_truth": true,
+    "needs_date_versioned_AIS_crosswalk": true,
+    "critical_release_gates": [
+      "two_blind_reviewers",
+      "independent_sources",
+      "outcome_label_provenance",
+      "no_temporal_leakage",
+      "spatial_equivalence",
+      "multiplicity_control",
+      "prospective_external_holdout"
+    ],
+    "2024_2025_inspected_not_confirmatory": true,
+    "2026_administrative_geography_not_automatically_comparable": true,
+    "2027_blind_holdout_not_accessed": true,
+    "release_blocked": true
+  },
+  "fingerprint_sha256": "348de76e2ea3b4cd8cc5f340a3eb5065f039d037926429c4353c93f85dbafb06",
+  "fingerprint_method": "UTF-8 canonical sorted JSON, not an external timestamp"
+}

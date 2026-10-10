@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.11: auditoria AIS versionada e referência independente de regime:**
+veja docs/R611_AIS_REGIME_EVIDENCIA_20261010.md.
+Tabelas históricas AIS1..10 não equivalem automaticamente às
+AIS05/06/08/16..22 de 2026. Dendê→Rachel de Queiroz foi
+RENOMEAÇÃO oficial em 2023; três divergências de listagens
+territoriais ainda sem crosswalk de vigência validado. Resultado
+R6.9/R6.10 é exploratório; 0 episódios de regime confirmados
+por evidência independente. Criado ledger vazio e protocolo local
+com fingerprint (não é pré-registro externo). Sem qualquer
+novo modelo ou promoção de alertas operacionais.
+
 **R6.10: CVP oficial diário 14/30/60d vs CVLI futuro:**
 veja docs/R610_CVP_14_30_60_ANTECEDENCIA_CVLI_20261010.md.
 CVP data×AIS 2023–25 conciliado 11.739 combinações dia×AIS,
