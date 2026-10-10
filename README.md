@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.3: modelos de ranking pesquisados e benchmarkados:**
+veja docs/R63_PESQUISA_RANKERS_PROFUNDOS_REGIME_20261010.md.
+Executados LightGBM XE-NDCG, XGBoost LambdaMART, CatBoost YetiRank,
+MLP pequeno e dois controles em proxy de aumento persistente de
+participação territorial, SEM facções, com e sem features de vizinhança.
+2024 teve apenas 22 rótulos positivos de treinamento; NÃO é
+base suficiente para promover redes profundas ou afirmar predição de
+regimes. O grafo de vizinhança piorou o AP LightGBM em 2025.
+Modelos STID/STAEformer/Chronos-2/TimesFM apenas pesquisados,
+NÃO treinados, sem deploy nem mudança no produto.
+
 **R6.2: primeiro detector de tendência e candidatos observados a ruptura:**
 veja docs/R62_TENDENCIA_RUPTURA_OBSERVADAS_20261010.md. Experimento
 retrospectivo com geometria fixa KMeans35 (2023), 29 cutoffs e

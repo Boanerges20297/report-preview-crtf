@@ -1,2 +1,4 @@
-# Somente experimentos R6.1 (nao instalar em producao)
+# SOMENTE experimentos, nao instalar no runtime operacional
 lightgbm==4.6.0
+xgboost==3.0.5
+catboost==1.2.8
