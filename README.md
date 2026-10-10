@@ -11,6 +11,18 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.7: autocorrelação temporal e stress de persistência global EXECUTADOS:**
+veja docs/R67_AUTOCORRELACAO_PERSISTENCIA_CONTROLES_20261010.md.
+R6.6 encontrou um candidato real marginal, mas o R6.7 mostrou
+que seu limiar ficou vulnerável a dependência temporal forte.
+Em nulos sintéticos autocorrelacionados, limiar R6.6 deu
+38/80 falsos alarmes; controle adversarial mais forte reduziu
+para 4/80, MAS anulou sensibilidade aos choques simulados.
+O candidato real desapareceu sob essa hipótese de stress;
+NÃO é prova de ausência de regime, nem detector operacional.
+Sem mudanças de produto ou push remoto. Próximo R6.8: inferência
+temporal composicional com verdade-terreno independente.
+
 **R6.6: detector GLOBAL de composição espacial com 3 escalas e 3 agregações:**
 veja docs/R66_DETECTOR_GLOBAL_COMPOSICAO_20261010.md.
 Detecta primeiro diferença na distribuição dos CVLIs de Fortaleza,
