@@ -11,6 +11,18 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.16: STATUS API DIRETO por fontes consolidadas, sem tipos individuais:**
+veja docs/R616_STATUS_DUAS_FONTES_DIRETAS_20261010.md.
+Filtro correto POST /status/event/occurrences: sourcesId=202 (CVLI)
+ou sourcesId=204 (CVP), cityId=64; sourceId é IGNORADO pela API.
+Coletados 36 meses para cada fonte 2023–25, JSONL separados em
+data/raw/status_direto/fontes (ignorados pelo Git), hashes, sem dados pessoais.
+CVLI Status 2023/24/25: 738/834/743, IGUAIS aos totais anuais SSPDS;
+CVP Status: 169/92/10256 contra SSPDS 29121/25085/19033.
+CVP incompleto, não pode alimentar painel Bairro×Mês com zeros.
+Fonte Status nunca mesclada com Excel SSPDS, nem com banco MySQL.
+Sem novo treino, push/deploy e sem abrir o holdout 2027.
+
 **R6.15: foco Belém Pred2Town — prever homicídio futuro por crimes anteriores:**
 veja docs/R615_BELEM_TRANSFERENCIA_METODOLOGICA_20261010.md.
 Pred2Town 2004 linhas, 34 crimes + mês + classe futura, RF 76%

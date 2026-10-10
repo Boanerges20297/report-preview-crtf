@@ -1,0 +1,15 @@
+{
+  "source_location": "Sibling local project dados/_status/processar_dados_status_mysql.py",
+  "source_sha256": "2d43a91ce38bfddbfe4dc34d4bb74b201cd2e2c085b6ab646864cc8075bc0265",
+  "vendored_sha256": "ed59d67b329a2bd3605bd0e2519ec272b72583e7b1c57c49fa402f48a0607038",
+  "copied_symbols": [
+    "Client",
+    "authenticate",
+    "build_occurrence_body",
+    "discover_crimes",
+    "months",
+    "normalized"
+  ],
+  "no_database_writes_or_secrets_cloned": true,
+  "constrained_purpose": "direct Status API to separate local research files"
+}
