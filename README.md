@@ -1,1 +1,126 @@
-# report-preview-crtf
+# Report Preview — base limpa CRTF/ARTE
+
+**Repositório próprio:** https://github.com/Boanerges20297/report-preview-crtf (branch main). Dados raw, inteligência e credenciais permanecem somente locais no STI01, ignorados pelo Git.
+
+**Checkpoint entre conversas:** leia `CONTINUIDADE_PROJETO.md` antes de
+qualquer nova alteração. O protocolo e o resultado multiquadrimestral
+estão em `docs/GA_WALKFORWARD_2025_2026.md` e
+`docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
+
+Produto experimental de análise territorial baseado na dissertação Crime Regime Transition Framework (CRTF).
+Esta versão NÃO transporta todos os modelos, exportações e menus do Report Preview antigo.
+
+## O que está disponível
+
+- Mapa Fortaleza com regiões ARTE-35 e geometria versionada
+- Estados baseline, heating, consolidated e cooling
+- Detalhes territoriais, estado comparável e indicadores relativos
+- Linha temporal e nuvem visual opcional (não indica deslocamento causal do crime)
+- API CRTF e registro de versões da geometria ARTE
+
+Não inclui os antigos relatórios massivos, captadores duplicados, simuladores nem publicação Git.
+
+## Iniciar sem atualizações ocultas
+
+Instale o requirements.txt em ambiente Python compatível e execute:
+
+    python app.py
+
+O mapa abre em http://127.0.0.1:5001/.
+A abertura não acessa MySQL, não captura dados, não treina nem faz exportações.
+
+Sem dados reais publicados e geometria gerada, o mapa exibe erro de fonte ausente.
+Não existe base mockada no runtime.
+
+## Fonte única de dados
+
+**Os dados brutos e a inteligência já estão no próprio projeto**, migrados
+em 09/10/2026 com verificação SHA-256. Sem configurar variável de ambiente,
+o CRTF lê automaticamente:
+
+    data/raw/dados_status_ocorrencias_gerais_ENRIQUECIDO.csv
+
+Os insumos contextuais estão em data/intelligence/. Não entram automaticamente
+no algoritmo ARTE. Consulte docs/MIGRACAO_FONTES_LOCAIS.md para arquivos,
+procedência e limitações. O projeto legado fica apenas como cópia de segurança
+até definirmos como as próximas atualizações publicarão diretamente no novo CSV.
+
+Consulta SOMENTE LEITURA antes de sincronizar:
+
+    python scripts/sync_arte.py --status-only
+
+A sincronização aprovada é explícita:
+
+    python scripts/sync_arte.py
+
+Alternativa na inicialização: python app.py --sync-arte
+Somente python app.py --train força novo treinamento. Não acontece automaticamente.
+
+O snapshot operacional fica em data/runtime/arte; resultados canônicos da tese
+permanecem congelados em seus próprios artefatos.
+
+## Coletor SSPDS integrado
+
+O código original de Projetos/dados/_status/ foi adaptado em
+scripts/sspds/. O coletor reaproveita autenticação SSPDS, descoberta
+CVLI/CVP, controle de cobertura, deduplicação e MySQL. O CSV novo
+(data/raw/sspds_cvli_cvp_verificados.csv) é publicado atomicamente,
+mas ainda está em validação e **não substitui a fonte ativa do CRTF**.
+
+Comando de diagnóstico sem gravar no banco:
+
+    python scripts/sspds/processar_dados_status_mysql.py --apenas-exportar-local
+
+Para validar a cobertura na SSPDS (somente leitura):
+
+    powershell -File scripts/sspds/atualizar.ps1
+
+O modo de escrita só funciona com --confirmar-gravacao; não foi
+agendado nem executado nesta integração. Consulte
+`docs/COLETOR_SSPDS_INTEGRADO.md` e
+`docs/INTEGRACOES_KMZ_SCREENSHOT_TELEGRAM.md`.
+
+## Saída para screenshot e Telegram
+
+Foi criado um **contrato agregado único** para ambos os destinos.
+Sem geometria ARTE sincronizada a exportação é recusada, sem criar dados
+simulados. Com geometria aprovada, o comando de staging local é:
+
+    .venv\Scripts\python.exe scripts/publicar_crtf.py --aplicar
+
+**ATENÇÃO:** o screenshot antigo exige pontuação de risco ST-GAT,
+três regiões e rankings; o CRTF só calcula estados relativos em
+35 territórios de Fortaleza. Não misturar os contratos nem publicar
+previsões não validadas. Consulte docs/CRTF_MODELOS_E_CONTRATO_SCREENSHOT.md.
+O fallback Git remoto está preparado, mas com escrita bloqueada até
+conclusão científica e aprovação específica.
+
+A página operacional `/crtf.html` está isolada no worktree
+`screenshot-crtf-validacao`, sem deploy. O boletim Telegram tem
+pré-visualização local e só envia com token, destino autorizado e
+`--enviar`. Consulte `docs/SAIDA_OPERACIONAL_CRTF.md`.
+
+## Pesquisa: geometrias adaptativas
+
+O CRTF agora inclui um protótipo **genético evolutivo** separado do
+ARTE operacional. Ele propõe novos centroides a partir dos eventos
+conhecidos até um cutoff, com penalidade de mudanças espaciais.
+Não altera o registry ativo, não publica no screenshot e não prevê
+probabilidade de CVLI. Primeira comparação histórica documentada em
+`docs/CRTF_GEOMETRIA_ADAPTATIVA_GA.md`.
+
+    .venv\Scripts\python.exe scripts/estudar_adaptacao_ga.py
+
+Resultados e candidatos ficam apenas no diretório ignorado
+`data/runtime/research/`.
+
+## Organização
+
+- app.py : servidor Flask simples
+- src/crtf : núcleo científico e APIs
+- src/crtf/arte : ARTE, geometria, registro, sincronização
+- scripts/sync_arte.py : comando manual
+- data/geography : limite municipal IBGE (Fortaleza)
+- docs/ESCOPO_BASE_LIMPA.md : o que foi retirado e regras para acrescentar recursos
+
+Nenhum merge na main nem deploy foi executado nesta branch.

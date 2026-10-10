@@ -1,0 +1,213 @@
+# CHECKPOINT PERMANENTE — REPORT PREVIEW / CRTF / SUPERTese
+
+**Atualizado: 2026-10-10 (Fortaleza). Leia este arquivo PRIMEIRO ao continuar em outro chat.**
+
+**Repositório canônico:** https://github.com/Boanerges20297/report-preview-crtf
+**Pasta canônica STI01:** C:\Users\STI01\Desktop\Projetos\Report Preview CRTF
+**Branch atual:** main. O diretório Report Preview CRTF Integration preserva a branch histórica anterior e não é mais o projeto principal.
+
+## Decisão estratégica do usuário
+
+Há UM novo produto experimental **Report Preview CRTF**, derivado da
+dissertação SuperTese/CRTF. O código antigo Report Preview é **acervo**
+e fonte de componentes, não base da nova interface. O operacional vê
+o **screenshot-report_preview**, não o backend de pesquisa.
+
+Objetivo: geometrias evolutivas que se adaptem ao contexto temporal,
+por GA ou ARTE, mas sem confundir observação, detecção de estados
+territoriais e previsão estatística. Manter memória territorial
+entre versões, rastreabilidade, controle de falsas sinalizações,
+abstenção quando faltar evidência e nenhuma causalidade artificial
+sobre crime/facções.
+
+## Onde está cada coisa, no STI01
+
+Projeto ativo:
+  C:\Users\STI01\Desktop\Projetos\Report Preview CRTF
+Branch Git local:
+  main (novo repositório independente)
+
+Legado PRESERVADO:
+  C:\Users\STI01\Desktop\Projetos\Report Preview
+
+Coletor fonte original PRESERVADO:
+  C:\Users\STI01\Desktop\Projetos\dados\_status
+
+Estudo científico paralelo PRESERVADO:
+  C:\Users\STI01\Desktop\Projetos\Report Preview Audit
+
+Screenshot operacional atual PRESERVADO:
+  C:\Users\STI01\Desktop\Projetos\screenshot-report_preview (main)
+
+Worktree EXPERIMENTAL do screenshot (sem deploy):
+  C:\Users\STI01\Desktop\Projetos\screenshot-crtf-validacao
+  branch feat/crtf-snapshot-operacional-20261010
+
+**NÃO usar o conector GitHub ou Codex Cloud**: usuário pediu STI01
+via Remote Desktop Commander, evitando consumo de franquia.
+Sem automações/CI, pushes, releases ou merges sem pedido explícito.
+Não gravar no MySQL sem autorização expressa e teste de conciliação.
+Credenciais e dados brutos nunca entram no Git.
+
+## Dados locais e integridade
+
+data/raw/dados_status_ocorrencias_gerais_ENRIQUECIDO.csv:
+  fonte legada consolidada; não substituir sem conciliação.
+data/raw/sspds_cvli_cvp_verificados.csv:
+  base SSPDS com JSON de proveniência (12.779 ocorrências CVLI/CVP).
+  SHA-256 usado no walk-forward:
+  f6e59b022e92eceaaacc48c73a313b0d4875280a019fb4ce1e6b003db9b08ce4
+
+O coletor scripts/sspds/processar_dados_status_mysql.py vem de
+dados/_status; grava MySQL apenas com --confirmar-gravacao.
+scripts/sspds/publish_local.py exporta staging sem campos pessoais.
+A importação enriquece BAIRRO pelo ponto-no-polígono oficial de
+Fortaleza (121 bairros; shapefile/GeoJSON em data/geography).
+AIS vem da SSPDS, pode ser ausente. Nominatim é dispensado
+para bairros de Fortaleza. Não atribuir bairros a outros municípios
+com a malha da capital.
+
+CVLI fonte comprovada: Fortaleza 2022=0 (lacuna!), 2023=738
+(737 na filtragem espacial do ARTE), 2024=834, 2025=743,
+2026=168 até jul/2026. Na referência direta SSPDS faltam no
+espelho com JSON 25 eventos de agosto e 26 de setembro/2026.
+CVP histórico ainda incompleto. Não treinar/promover com essa base
+como se fosse integralmente conciliada. Dados sensíveis estão
+ignorados via .gitignore.
+
+Artefatos detalhados de fonte em docs/COLETOR_SSPDS_INTEGRADO.md e
+docs/MIGRACAO_FONTES_LOCAIS.md.
+
+## CRTF, ARTE e algoritmos
+
+CRTF é o framework científico de baseline/heating/consolidated/
+cooling e memória relativa por quadrimestre.
+ARTE-35 originalmente usa SIMULATED ANNEALING, não GA.
+GA-35 histórico da tese foi controle com resultado negativo.
+O novo GA em src/crtf/arte/adaptive_ga.py é um **protótipo
+evolutivo distinto**: seleção, crossover, mutação, penalidade por
+movimentos/reatribuição e possibilidade de abstenção.
+A geometria NÃO fica congelada para sempre: congelar somente
+durante cada janela de avaliação para impedir vazamento futuro.
+Novas versões G_t -> G_t+1 podem ser propostas depois, após
+teste causal; nunca redesenhar retrospectivamente relatórios.
+
+## Novos experimentos — resultado e onde encontrar
+
+1. Protótipo inicial, um quadrimestre:
+   docs/CRTF_GEOMETRIA_ADAPTATIVA_GA.md
+   scripts/estudar_adaptacao_ga.py
+   2025B3: fitness histórico GA melhorou, mas
+   AUC D60->D120 fixo .97436 contra GA .97009;
+   Capture@20% ambos .77778. Não é prova científica.
+
+2. Walk-forward multiquadrimestral — CONCLUÍDO em 10/10/2026:
+   scripts/avaliar_ga_walkforward.py
+   docs/GA_WALKFORWARD_2025_2026.md
+   Dados de resultados (locais e ignorados pelo Git):
+   data/runtime/research/ga_walkforward_2025_2026.json
+
+   Quatro quadrimestres completos 2025B1/B2/B3 e 2026B1;
+   três seeds 7,19,42; checkpoints D14/D30/D60.
+   Modelo GA evolui SEQUENCIALMENTE, cada decisão baseada
+   só nos eventos até o quadrimestre anterior.
+   Controle fixo KMeans35 2023-24; todos avaliados sobre
+   MESMOS 121 bairros oficiais (CVLI apenas APÓS checkpoint).
+   Capture@20% (futuros eventos no topo25 bairros):
+      CONTROLE VOLUME90: 51,038%
+      MALHA FIXA:        42,725%
+      GA seed7:          41,986% (2 mudanças, 2 abstenções)
+      GA seed19:         41,200% (4 mudanças, 0 abstenções)
+      GA seed42:         41,384% (3 mudanças, 1 abstenção)
+   AUC futuro CVLI>=1/bairro:
+      FIXA 0,60597;
+      GA 0,60637 / 0,61333 / 0,60398, respectivamente.
+   Gate conservador hipotético 0,030 seed42 recusou 4/4
+   atualizações (não usar como hiperparâmetro escolhido no
+   período testado — foi um teste de sensibilidade).
+
+   **Conclusão NEGATIVA honesta**: GA adaptativo viável, pode
+   abster-se, porém ainda NÃO melhorou a concentração futura
+   dos CVLI. Não inferir que fitness melhorado representa
+   previsão melhorada; checkpoints/seeds não independentes.
+   Este é experimento retrospectivo exploratório; 2025/2026
+   já foram examinados e 2022 está incompleto.
+
+## Publicações (tudo BLOQUEADO em produção)
+
+scripts/publicar_crtf.py gera JSON agregado de 35 territórios,
+somente se houver geometria verdadeira sincronizada.
+scripts/copiar_crtf_screenshot.py tem caminho local e fallback
+para Git remoto; REMOTE_PUBLICATION_ENABLED=False.
+O screenshot antigo exige payload ST-GAT com Fortaleza/RMF/
+interior, risco, momentum etc; NUNCA inventar equivalências
+entre rank CRTF e risk_score. JSON separado crtf_operational_v1.
+scripts/enviar_crtf_telegram.py gera boletim resumido agregado,
+sem envio implícito. Nenhuma publicação ou push efetuados.
+Google My Maps KMZ retorna 403 sem autenticação; automatização
+por sessão dedicada ainda pendente.
+
+## NOVO CHECKPOINT — 10/10/2026, crosswalk e R4 preliminar
+
+**LEIA PRIMEIRO:** docs/CROSSWALK_E_R4_20261010.md
+Este documento substitui as comparações SA inicialmente executadas com
+carregadores geoespaciais diferentes. O ARTE, KMeans e GA AGORA usam
+o mesmo recorte do polígono oficial de Fortaleza; houve 1 ocorrência
+com cidade Fortaleza mas coordenada fora do município em 2023.
+
+Implementações:
+- src/crtf/arte/crosswalk.py: matriz de áreas (EPSG:31984),
+  conservação de região e eventos reatribuídos sem crime novo.
+- scripts/auditar_crosswalk_ga.py: 3 seeds, 4 quadrimestres,
+  media de area alterada 0,4388% (seed7), 2,0334% (19),
+  1,6714% (42); não é movimento real do crime.
+- scripts/comparar_arte_sa.py: ARTE-SA verdadeiro, 500 iterações,
+  2023-24 desenvolvimento (2022 AINDA FALTA), 2025 avaliação.
+- scripts/r4_inercia_multiseed.py: cinco seeds 7,19,42,73,101.
+  KMeans -> ARTE-SA (media): AUC territorial 0,892426 -> 0,922763;
+  inércia territorial 0,175354 -> 0,529423; estabilidade
+  0,859048 -> 0,880000. AUC do ARTE venceu só 3/5 seeds,
+  inércia 5/5, estabilidade 3/5.
+  Inércia de treino SA 0,740247, fora do treino 0,529423.
+  Spearman treino/futuro entre 5 seeds = 0,1: associação FRACA.
+  Este NÃO é R4 canônico, sem nulos/2022.
+- scripts/comparar_sa_alvo_comum.py: 121 bairros EXATAMENTE
+  iguais, eventos futuros D14/D30/D60, quadrimestres 2025B1/B2/B3
+  2026B1. Capture@20%: volume90 0,51038; KMeans 0,43020;
+  ARTE-SA 0,37391. AUC binária futuro no bairro KMeans
+  0,59897, ARTE-SA 0,59228. Não declarar predição superior.
+
+Fontes e relatórios privados, somente no data/runtime/research:
+  ga_crosswalk_2025_2026.json
+  r4_inercia_multiseed_2023_2025.json
+  sa_vs_fixed_common_target_2025_2026.json
+
+Nenhum dado sensível exportado, nenhum registro ARTE ativado, sem
+MySQL, screenshot, Telegram, GitHub, push ou release.
+
+## PRÓXIMA TAREFA CIENTÍFICA (não inventar novo classificador)
+
+1. RECONCILIAR 2022 CVLI e 2026 CVLI/CVP: recuperar 2022 na
+   SSPDS com proveniência, resolver diferenças de classificação
+   histórica, congelar hash, deduplicação e corte cronológico.
+2. Executar o R4 CANÔNICO com controles nulos geométricos e
+   placebo temporal, sobre a fonte científica 2022-24 íntegra;
+   não usar a correlação entre apenas 5 seeds como validação.
+3. Aprimorar CROSSWALK: mapa de sobreposição entre ARTE35 e os
+   121 bairros oficiais (área e eventos), em vez de atribuir
+   um bairro a uma região apenas pelo ponto representativo.
+4. Reproduzir ARTE-Simulated Annealing e GA adaptativo com
+   mesma população/limites/contratos; avaliar memória territorial
+   separada de futuros CVLI e da intensidade absoluta.
+5. Só então discutir previsão probabilística calibrada e payload
+   do screenshot; Telegram e Git remoto permanecem bloqueados
+   até aprovação explícita.
+
+### Para retomar no próximo chat
+
+Diga: "Continue o CRTF pelo checkpoint em
+C:\Users\STI01\Desktop\Projetos\Report Preview CRTF\
+CONTINUIDADE_PROJETO.md. Use apenas o Remote STI01 e Git local."
+
+O código/checkpoints são a fonte persistente, não uma
+promessa de memória automática do ChatGPT.

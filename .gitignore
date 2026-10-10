@@ -1,0 +1,22 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+Thumbs.db
+data/runtime/*
+!data/runtime/.gitkeep
+# Dados brutos e inteligencia territorial sao locais, nao entram no Git.
+# Podem conter registros sensiveis e nao devem ser distribuidos por push.
+data/raw/
+data/intelligence/
+data/migration/
+# Sessão SSPDS e relatórios de importação não entram no repositório.
+scripts/sspds/.env
+scripts/sspds/status_*.json
+scripts/sspds/status_*.jsonl
+*.tmp
+
+.testdeps/
