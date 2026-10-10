@@ -265,3 +265,29 @@ CONTINUIDADE_PROJETO.md. Use apenas o Remote STI01 e Git local."
 
 O código/checkpoints são a fonte persistente, não uma
 promessa de memória automática do ChatGPT.
+
+
+## CHECKPOINT MAIS RECENTE — 10/10/2026, R4 com 2022 candidato e placebos
+
+**ESTE CHECKPOINT SUPERA O TRECHO ANTERIOR DE "PRÓXIMA TAREFA CIENTÍFICA"** no sentido de que a primeira avaliação de R4 com candidato 2022 e controles foi EXECUTADA. Os controles ainda são exploratórios; R4 canônico NÃO está validado.
+
+LEIA PRIMEIRO: `docs/R4_CANDIDATO_2022_NULOS_20261010.md`.
+Código: `scripts/r4_2022_candidate_placebos.py`. Testes: `tests/test_r4_2022_candidate_placebos.py`.
+Saída local ignorada por Git: `data/runtime/research/r4_2022_candidate_placebos.json`.
+
+Estudo de sensibilidade isolado:
+- 2022: 850 CVLI Fortaleza no MySQL conciliados com fonte agregada; **847 no polígono IBGE**. Proveniência JSON individual ainda NÃO comprovada. Arquivo original mantém rótulo MYSQL_AGGREGADO_923_923_SEM_JSON; foi analisado EM MEMÓRIA APENAS, sem alimentar carregadores oficiais.
+- 2023/2024: 737/834 CVLI SSPDS verificados. Desenvolvimento 2022–24 = 2.418 eventos.
+- 2025: 743 CVLI verificados; 2026B1 (jan–abr): 104 eventos verificados, só para sensibilidade de 1 quadrimestre.
+- SA35 x KMeans35, seeds 7/19/42/73/101, 500 iterações SA, 60 controles temporais e 60 geométricos por seed.
+- Médias de INÉRCIA relativas à geografia: **2025 SA 0,464675 vs KMeans 0,263965 (5/5)**. Em **2026B1 SA 0,359453 vs KMeans 0,155548 (4/5)** — não comparar níveis anuais e de quadrimestre.
+- Inércia de treinamento SA 2024 média 0,674183; correlação Spearman DESCRITIVA desta inércia com inércia 2025 entre as mesmas cinco seeds = **−0,5**. Não demonstra seleção de geometria pela inércia de treino.
+- Placebo temporal por permutação de identidade crítica no ano seguinte foi superado em 60/60 repetições por cada seed, mas não exclui persistência de hotspots estáticos.
+- Placebo geométrico aproximando magnitudes de movimento produziu resultados competitivos (seed 7 SA 0,402597 versus nulo médio 0,389545, SA acima de 55% dos nulos). **Não atribuir automaticamente efeito à memória preditiva.**
+- 2025 e 2026B1 já foram inspecionados historicamente, NÃO são holdouts cegos. Seeds não independentes; números de cauda dos placebos não são p-valores confirmatórios.
+- **Correção crítica de ordem/corte temporal:** ao acrescentar 2026, a ordenação instável de pontos com mesma data mudou o KMeans de treino. Corrigimos carregadores ARTE e estudo para `sort_values(["event_time","lon","lat"],kind="mergesort")`. Primeiros resultados (inclusive Spearman −1) DESCARTADOS; considerar APENAS dados reexecutados com ordenação estabilizada. Teste compara futuras observações e permutação da entrada.
+- Este estudo NÃO mostrou melhoria prognóstica CVLI futuro contra baseline 90 dias, NÃO calibrou probabilidades e NÃO promoveu geometria, screenshot ou Telegram.
+
+**Próxima ação experimental correta:** construir NULOS GEOMÉTRICOS pareados em ÁREA, SUPORTE e distribuição histórica, e avaliar TRANSIÇÃO/INÉRCIA via crosswalk ARTE35×121 bairros e janelas homólogas, separando persistência de hotspots de sinal temporal real. Não retunar no próprio 2025/2026.
+
+Git local STI01 apenas; NÃO enviar ao GitHub remoto, nem executar CI, deploy, banco, screenshot ou Telegram sem pedido explícito.

@@ -159,7 +159,7 @@ class ARTETrainer:
                 self.config.evaluation_year,
             )
         ].copy()
-        selected = selected.sort_values("event_time").reset_index(drop=True)
+        selected = selected.sort_values(["event_time","lon","lat"],kind="mergesort").reset_index(drop=True)
         return selected[["event_time", "year", "quadrimester", "lon", "lat"]]
 
     def _development_frame(self, events: pd.DataFrame) -> pd.DataFrame:

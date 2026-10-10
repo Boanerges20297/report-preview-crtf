@@ -91,7 +91,7 @@ class ARTEOperationalTrainer(ARTETrainer):
         if city_target == "FORTALEZA":
             selected = filter_events_to_boundary(selected, load_fortaleza_boundary())
 
-        return selected.sort_values("event_time").reset_index(drop=True)
+        return selected.sort_values(["event_time","lon","lat"],kind="mergesort").reset_index(drop=True)
 
     def _working_frame(self, events: pd.DataFrame, as_of=None) -> tuple[pd.DataFrame, pd.Timestamp]:
         if events.empty:

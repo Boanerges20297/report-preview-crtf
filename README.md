@@ -2,6 +2,8 @@
 
 **Repositório próprio:** https://github.com/Boanerges20297/report-preview-crtf (branch main). Dados raw, inteligência e credenciais permanecem somente locais no STI01, ignorados pelo Git.
 
+**R4 exploratório mais recente (2022 candidato, controles temporais/geométricos e robustez 2026B1):** `docs/R4_CANDIDATO_2022_NULOS_20261010.md`. Os resultados canônicos continuam bloqueados; estudo apenas local.
+
 **Checkpoint entre conversas:** leia `CONTINUIDADE_PROJETO.md` antes de
 qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
