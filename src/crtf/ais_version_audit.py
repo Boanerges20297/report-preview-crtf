@@ -130,6 +130,11 @@ def validate_registry():
 def version_at(when):
     if isinstance(when,str):
         when=date.fromisoformat(when)
+    # The synthetic Jan 1, 2026 interval marker in VERSIONS is only a
+    # calendar-year container, NOT a documented legal effective date.
+    # Avoid silent application of a new AIS to events around transition.
+    if when>=date(2026,1,1):
+        raise ValueError("AIS 2026 legal effective day unresolved: version NOT certified")
     hits=[v for v in VERSIONS if v.covers(when)]
     if len(hits)!=1:raise ValueError("No unique supported historical version")
     return hits[0]
@@ -141,8 +146,11 @@ def comparable(*,start_date,end_date,has_contemporaneous_roster=False,
     A 1:1 code permutation or citywide tally match DOES NOT certify
     region membership or topology, irrespective of dates.
     """
-    start=version_at(start_date)
-    end=version_at(end_date)
+    try:
+        start=version_at(start_date)
+        end=version_at(end_date)
+    except ValueError:
+        return False  # Uncertain AIS legal effective day: block comparison.
     if not has_contemporaneous_roster or not verified_geometry_crosswalk:
         return False
     if not (start.validated_complete_membership and

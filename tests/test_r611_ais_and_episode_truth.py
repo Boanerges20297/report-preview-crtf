@@ -20,7 +20,9 @@ def test_unique_codes_do_not_certify_same_area():
     assert len({v.version_id for v in VERSIONS})==3
     assert version_at("2023-01-01").version_id=="unverified-2023-legacy"
     assert version_at("2024-12-31").version_id.startswith("2024-2025")
-    assert version_at("2026-01-01").version_id.startswith("restructured")
+    # The 2026 legal effective date is NOT established by Jan 1.
+    with pytest.raises(ValueError,match="effective day unresolved"):
+        version_at("2026-01-01")
     assert not comparable(start_date="2024-01-01",end_date="2025-01-01")
     assert not comparable(start_date="2025-02-01",end_date="2026-08-01",
                           has_contemporaneous_roster=True,

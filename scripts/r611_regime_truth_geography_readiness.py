@@ -38,7 +38,7 @@ def run(save=True):
     if any(views.values()):
         raise AssertionError("Administrative geography still lacks verified dated membership")
     required={
-        "year_2023_legacy_roster":"MISSING COMPLETE ARCHIVAL SOURCE",
+        "year_2023_legacy_roster":"2023 CONTEMPORANEOUS CVLI/CVP AIS ROSTER FOUND IN R6.12; FOUR NEIGHBORHOODS OMITTED IN TABLE, HISTORIC OFFICIAL POLYGONS STILL MISSING",
         "year_2024_2025_legacy_roster":"PUBLIC DOCUMENTS WITH MEMBERSHIP DISCREPANCIES",
         "year_2026_effective_legal_date":"PORTARIA SOURCE LOCATED, DATE/GEOMETRY NEED REVIEW",
         "2025_to_2026_verified_geometric_overlay":"NOT AVAILABLE",

@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.12: arquivo contemporâneo AIS SSPDS 2023 encontrado e auditado:**
+veja docs/R612_AIS_ARQUIVO_2023_COBERTURA_20261010.md.
+Comparação NOMINAL: 117 bairros listados em 2023, 120 em 2026,
+116 comuns dentre 121 da malha IPLANFOR, 96,76% da área da
+referência fixa; 4 omissões 2023 e 1 omissão 2026.
+Três notícias de 2023 corrigem OMISSÕES TEXTUAIS de AIS,
+mas ainda NÃO existem polígonos AIS datados e validados.
+Atribuição automática de vigência a jan/2026 bloqueada.
+Documento de solicitação técnica SUPESP salvo SEM ENVIO.
+Nenhum episódio independente de regime CVLI confirmado.
+
 **R6.11: auditoria AIS versionada e referência independente de regime:**
 veja docs/R611_AIS_REGIME_EVIDENCIA_20261010.md.
 Tabelas históricas AIS1..10 não equivalem automaticamente às
