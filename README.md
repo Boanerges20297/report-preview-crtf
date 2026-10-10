@@ -11,6 +11,19 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.14: GA na COLMEIA HEXAGONAL REGULAR ORIGINAL vs GAP histórico:**
+veja docs/R614_GA_COLMEIA_GAP_HISTORICO_20261010.md.
+Colmeia g=(dx,dy,theta,R) no legado crime-predict_mosaico;
+NÃO confundir com ARTE Voronoi de 35 centroides.
+Bug no fitness legado com cutoff fixo dez2025; corrigido
+via ensaio novo de pesquisa com treino/validação temporal.
+CVLI 2023/24 gap90=198,gap180=386,gap365=831,gap730=1567.
+Teste GA 90/180/365/540d em mesmo dez2024, sementes7/19;
+35±5 hex efetivos, cobertura municipal integral, sem leakage;
+365d é promissor numa seed mas instável, SEM GAP VENCEDOR.
+Escore é log-densidade espacial por evento, NÃO acurácia,
+probabilidade de CVLI nem validação cega. Holdout2027 intacto.
+
 **R6.13: revisão internacional e pivot METODOLÓGICO (sem novo treino):**
 veja docs/R613_REVISAO_GLOBAL_E_RUMO_CRTF_20261010.md.
 Chicago Rotaru et al. 2022: AUC-ROC~0,90 (NÃO 90% homicídios).
