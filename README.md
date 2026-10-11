@@ -11,6 +11,15 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.20: B0 classifica melhor que o ingênuo, mas DESCALIBRADO na mudança 2025→2026:**
+veja docs/R620_CALIBRACAO_ESTABILIDADE_2025_2026_20261010.md.
+Treino 2025 bairros-meses positivos 29,66%, 2026 observados 14,33%;
+B0 previsão média 23,18%, espera 252 bairros-meses positivos,
+observa 156. B0 Brier .118318 vs baseline treino fixo .146247:
+Brier Skill +19,1%, porém ECE .088554 e superestima trimestre a trimestre.
+B1 com CVP Status incompleto piorou Brier/PR-AUC. Modelos fixos,
+sem calibrar com próprio 2026, sem push, deploy ou abrir 2027B1.
+
 **R6.19: Direcionamento Belém com fonte Status CVLI/CVP 2025 e jan-set2026:**
 veja docs/R619_BELEM_STATUS_2025_2026_TESTE_REAL_20261010.md.
 Testou RF idêntico 2025→2026 com 121 bairros fixos: B0 só CVLI
