@@ -11,6 +11,14 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.22: SSP-SP 2025 e 2026 oficialmente baixados, auditados e separados do Ceará:**
+veja docs/R622_SP_2025_2026_FONTES_ORIGINAIS_QUALIDADE_20261010.md.
+Três arquivos originais 2024–2026, 1.241.099 linhas da capital.
+Ano 2025 completo; 2026 só janeiro–agosto. Coordenadas numéricas
+SP 2025=423967 e 2026=288354; índices de coluna mudaram em 2025.
+SP VIDA ainda necessário para homologar alvo letal/vítima antes de treinar.
+Sem MySQL, GitHub connector, push, deploy ou 2027B1.
+
 **R6.21: SSP-SP permite laboratório espacial com dados criminais públicos e georreferenciados:**
 veja docs/R621_SAO_PAULO_FONTE_PUBLICA_GEO_20261010.md.
 Fonte 2024 ORIGINAL baixada e SHA256 verificado: 476.913 linhas da
