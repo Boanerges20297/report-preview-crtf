@@ -11,6 +11,17 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.21: SSP-SP permite laboratório espacial com dados criminais públicos e georreferenciados:**
+veja docs/R621_SAO_PAULO_FONTE_PUBLICA_GEO_20261010.md.
+Fonte 2024 ORIGINAL baixada e SHA256 verificado: 476.913 linhas da
+capital, 420.436 com lat/lon numéricas, 382.301 em bbox ampla,
+BAIRRO em 475.478; rubricas incluem 283.640 furtos, 127.746 roubos
+e 1.062 homicídios (LINHAS, não estatísticas de crimes/vítimas!).
+Dados SP 2022-2026 disponíveis em arquivos oficiais. Falta deduplicação,
+homologação municipal, desfecho SP Vida e avaliação cronológica 2025,
+antes de testar transferência metodológica para Fortaleza.
+Sem treinamento, push, deploy ou abrir holdout 2027B1.
+
 **R6.20: B0 classifica melhor que o ingênuo, mas DESCALIBRADO na mudança 2025→2026:**
 veja docs/R620_CALIBRACAO_ESTABILIDADE_2025_2026_20261010.md.
 Treino 2025 bairros-meses positivos 29,66%, 2026 observados 14,33%;
