@@ -11,6 +11,18 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.18: Acervo SSPDS 2024 recuperado, incluindo cópias ORIGINALMENTE publicadas em 2024:**
+veja docs/R618_BUSCA_ARQUIVOS_SSPDS_2024_20261010.md.
+XLSX 2009–25 oficiais contêm 2024 integral: CVP Fortaleza 25085,
+CVLI 834, furto 34700, Maria da Penha 8959, crimes sexuais 604.
+Wayback SUPESP novembro/2024 preservou 11 URLs XLSX originais,
+5 arquivos antigos resgatados; 4 SHA256 idênticos aos hashes
+institucionais publicados em outubro/2024 (CVP, Maria, sexuais, armas).
+A versão antiga cobre somente janeiro-setembro 2024; diferença
+abril CVP original 2217 vs consolidado atual 2211 evidencia revisão.
+Sem bairro/coord nos arquivos: somente AIS/município/data/hora.
+Nada mesclado com Status ou MySQL, 2027B1 intacto.
+
 **R6.16: STATUS API DIRETO por fontes consolidadas, sem tipos individuais:**
 veja docs/R616_STATUS_DUAS_FONTES_DIRETAS_20261010.md.
 Filtro correto POST /status/event/occurrences: sourcesId=202 (CVLI)
