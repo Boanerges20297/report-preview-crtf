@@ -11,6 +11,14 @@ qualquer nova alteração. O protocolo e o resultado multiquadrimestral
 estão em `docs/GA_WALKFORWARD_2025_2026.md` e
 `docs/CROSSWALK_E_R4_20261010.md` (último experimento, R4 preliminar).
 
+**R6.19: Direcionamento Belém com fonte Status CVLI/CVP 2025 e jan-set2026:**
+veja docs/R619_BELEM_STATUS_2025_2026_TESTE_REAL_20261010.md.
+Testou RF idêntico 2025→2026 com 121 bairros fixos: B0 só CVLI
+(PR-AUC=.345747, Brier=.118318) e B1 +CVP Status observado
+(PR-AUC=.310369, Brier=.121802). B1 piorou; não perseguir ganho
+mudando hiperparâmetros. CVP é incompleto, 2026 não é ano fechado,
+2027B1 blind intocado, sem outros dados/DB misturados.
+
 **R6.18: Acervo SSPDS 2024 recuperado, incluindo cópias ORIGINALMENTE publicadas em 2024:**
 veja docs/R618_BUSCA_ARQUIVOS_SSPDS_2024_20261010.md.
 XLSX 2009–25 oficiais contêm 2024 integral: CVP Fortaleza 25085,
